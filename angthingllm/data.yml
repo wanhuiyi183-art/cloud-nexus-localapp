@@ -1,0 +1,32 @@
+name: angthingllm
+tags:
+    - AI
+title: 智能对话助手
+description: 基于先进AI技术的对话系统，支持文本与语音交互，提供智能化问答服务
+additionalProperties:
+    key: angthingllm
+    name: Angthingllm
+    tags:
+        - AI
+    shortDescZh: 基于先进AI技术的对话系统，支持文本与语音交互，提供智能化问答服务
+    shortDescEn: Intelligent conversation assistant based on advanced AI technology, supporting text and voice interaction, and providing intelligent question and answer services
+    description:
+        en: Intelligent conversation assistant based on advanced AI technology, supporting text and voice interaction, and providing intelligent question and answer services
+        ja: 高度なAI技術をベースにした会話アシスタント、テキストと音声の相互作用をサポートし、高度な質問回答サービスを提供
+        ms: Platform Pembangunan Bot IM Asli LLM Sumber Terbuka
+        pt-br: Plataforma de Desenvolvimento de Bot IM Nativo LLM de Código Aberto
+        ru: Платформа разработки IM-ботов с открытым исходным кодом на базе LLM
+        ko: LLM 네이티브 IM 봇 개발 플랫폼
+        zh-Hant: 智能对话助手
+        zh: 智能对话助手
+    type: aiwebsite
+    crossVersionUpdate: true
+    limit: 0
+    recommend: 0
+    batchInstallSupport: true
+    website: https://anythingllm.com/
+    github: https://github.com/Mintplex-Labs/anything-llm
+    document: https://the-walking-fish.com/p/anythingllm/
+    architectures:
+        - amd64
+        - arm64    

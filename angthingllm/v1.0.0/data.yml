@@ -1,0 +1,35 @@
+additionalProperties:
+  formFields:
+    - default: 3007
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn:  Angthingllm Port
+      labelZh: Angthingllm 端口
+      required: true
+      rule: paramPort
+      type: number
+      label:
+        en: Angthingllm Port
+        ja: Angthingllmポート
+        ms: Port Angthingllm
+        pt-br: Porta da Angthingllm
+        ru: Порт веб-интерфейса Angthingllm
+        ko: 웹 UI 포트 Angthingllm
+        zh-Hant: Angthingllm 埠
+        zh: Angthingllm 端口
+    - default: Asia/Shanghai
+      edit: true
+      envKey: TIME_ZONE
+      labelEn: Time Zone
+      labelZh: 时区
+      label:
+        en: Time Zone
+        ja: タイムゾーン
+        ms: Zon masa
+        pt-br: Fuso horário
+        ru: Часовой пояс
+        ko: 시간대
+        zh: 时区
+        zh-Hant: 時區
+      required: true
+      type: text

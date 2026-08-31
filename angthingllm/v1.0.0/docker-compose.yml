@@ -1,0 +1,37 @@
+services:
+  anythingllm:
+    image: cloud-harbor.com:8080/app/anythingllm:v0.1.0
+    container_name: anythingllm
+    user: "root"
+    ports:
+      - "3007:3001"
+    cap_add:
+      - SYS_ADMIN
+    environment:
+      - STORAGE_DIR=/app/server/storage
+      - JWT_SECRET="wsamfkmeoifesjndxkj"
+      
+      # --- 关键修改部分：对接千问云端 ---
+      - LLM_PROVIDER=openai
+      # 千问 DashScope API 的兼容地址
+      - OPENAI_BASE_PATH=https://dashscope.aliyuncs.com/compatible-mode/v1
+      # 填写你在阿里云 DashScope 申请的 API Key
+      - OPENAI_API_KEY=sk-3b0da3386c6a489fafa3aee25d6e6da1
+      # 选择具体的模型名称，例如 qwen-plus, qwen-max, 或 qwen-turbo
+      - OPENAI_MODEL_PREF=qwen-plus
+      - OPENAI_MODEL_TOKEN_LIMIT=4096
+      
+      # --- 向量模型建议（如果不想本地跑 nomic） ---
+      # 如果你希望彻底不用 CPU 跑推理，Embedding 也可以换成千问云端的
+      - EMBEDDING_ENGINE=openai
+      - EMBEDDING_BASE_PATH=https://dashscope.aliyuncs.com/compatible-mode/v1
+      - EMBEDDING_API_KEY=sk-3b0da3386c6a489fafa3aee25d6e6da1
+      - EMBEDDING_MODEL_PREF=text-embedding-v3 # 千问的向量模型名
+      
+      - VECTOR_DB=lancedb
+      - WHISPER_PROVIDER=local
+      - TTS_PROVIDER=native
+      - PASSWORDMINCHAR=8
+    volumes:
+      - ./anythingllm_data:/app/server/storage
+    restart: always
